@@ -1,0 +1,124 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Implementando o ChartJS</title>
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+    <link rel="stylesheet" href="style.css">
+
+    <!-- Linkando CSS  -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+
+    <!-- Linkando fonte -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Press+Start+2P&display=swap" rel="stylesheet">
+
+</head>
+
+<body style="display: flex;">
+    <div class="header">
+        <div class="container">
+            <p>ChartJS Barra e Linha</p>
+            <div class="chartglobal">
+                <div class="chart">
+                    <canvas id="chart1" class="board"></canvas>
+                </div>
+                <div class="chart">
+                    <canvas id="chart2" class="board"></canvas>
+                </div>
+            </div>
+        </div>
+    </div>
+</body>
+
+<script>
+    const ctx1 = document.getElementById('chart1');
+
+    new Chart(ctx1, {
+        type: 'line',
+        data: {
+            labels: ['12:00', '13:00', '14:00', '15:00', '16:00', '17:00'],
+            datasets: [{
+                label: 'Temperatura',
+                data: [12, 19, 3, 5, 2, 3],
+                borderWidth: 1,
+                borderColor: 'rgb(108,194,175)',
+                backgroundColor: 'rgba(108,194,175,0.7)',
+            },
+            {
+                label: 'Umidade',
+                data: [80, 82, 80, 85, 80, 83],
+                borderWidth: 1,
+                borderColor: 'rgb(58, 106, 116)',
+                backgroundColor: 'rgba(58, 106, 116,0.7)',
+            }]
+        },
+        options: {
+            scales: {
+                y: {
+                    beginAtZero: false
+                }
+            },
+            plugins: {
+                colors: {
+                    enabled: true
+                },
+                legend: {
+                    labels: {
+                        font: {
+                            family: "'Press Start 2P', system-ui",
+                            size: 11,
+                        }
+                    }
+                }
+            }
+        }
+    });
+
+
+    const ctx2 = document.getElementById('chart2');
+
+    new Chart(ctx2, {
+        type: 'bar',
+        data: {
+            labels: ['12:00', '13:00', '14:00', '15:00', '16:00', '17:00'],
+            datasets: [{
+                label: 'Temperatura',
+                data: [12, 19, 3, 5, 2, 3],
+                borderWidth: 1,
+                borderColor: 'rgb(108,194,175)',
+                backgroundColor: 'rgba(108,194,175,0.7)',
+            },
+            {
+                label: 'Umidade',
+                data: [80, 82, 80, 85, 80, 83],
+                borderWidth: 1,
+                borderColor: 'rgb(58, 106, 116)',
+                backgroundColor: 'rgba(58, 106, 116,0.7)',
+            }]
+        },
+        options: {
+            scales: {
+                y: {
+                    beginAtZero: false
+                }
+            },
+            plugins: {
+                legend: {
+                    labels: {
+                        font: {
+                            color: 'rgb(213, 233, 215)',
+                            family: "'Press Start 2P', system-ui",
+                            size: 11,
+                        }
+                    }
+                }
+            }
+        }
+    });
+</script>
+
+</html>
